@@ -24,6 +24,30 @@
           "value": "若猜想成立，在总阶数 $2n>4$ 违反式 (79a) 可同时证实纠缠和非高斯性。作者在式 (80)–(84) 中给出了违反该界的态。"
         }
       },
+      "review": {
+        "boundary_cases": "Order three is the first admitted power. The centered second-power case is covered by Theorem 4 and Appendix E. Equation (68) with Theorem 1 gives a first-power Gaussian violation for an appropriate squeezed vacuum. Semidefinite covariances are allowed at the physicality boundary.",
+        "correspondence": {
+          "conclusion": "The expectation of the displayed adjoint product is at least n factorial for each n at least three and each sign. Lean places the real factorial on the lower side of its non-strict inequality.",
+          "correspondence": "The scalar commutator in the ordered exponential product gives an ordered covariance for each pair of positions. The Gaussian generating function yields singleton mean terms and pair terms. The Lean recursion preserves order and the four concatenations expand the exact product using s squared equal to one.",
+          "definitions": "Appendix E uses the quadrature order (x_a, x_b, p_a, p_b). The ordered centered covariance is Sigma plus i Omega over two by the symmetrization in (E4) and the canonical commutator. The mode coefficients are (x + i p) divided by sqrt(2) with conjugate coefficients for adjoints.",
+          "hypotheses": "Equations (E1) and (E2) allow any real mean and require a real symmetric covariance with a positive semidefinite Hermitian correction. Lean encodes positivity on every complex test vector and admits inseparable as well as separable Gaussian states.",
+          "reviewer": "site-review-cnIcQkt6k99gQEfAFhJzx_AvHcF8hCpbkT3IlXNWuJs",
+          "scope": "The target concerns the uncentered Eq. (79a) at total order 2n greater than four. The zero-infimum conjecture for Eq. (79b) asks for existential witnesses with small expectation at each positive order and has its own problem number.",
+          "source_statement": "The first conjecture clause on p. 10 extends the factorial bound of Theorem 5, Eq. (79a), to every two-mode Gaussian state, expressly including inseparable states. The introduction on p. 1 specifies total order greater than four."
+        },
+        "dependencies": "The source defines the class by (E1) and (E2), relates its ordered moments to derivatives in (E3) and (E4), and specifies the product in (79a). The frozen file imports Mathlib and defines the covariance, moment recursion and test proposition locally.",
+        "domains": "The mean is a real Fin 4 vector and the covariance is a real Fin 4 square matrix. Physicality quantifies over complex Fin 4 test vectors. Natural numbers with n at least three represent exactly the admitted integer powers, and the two real sign values implement the synchronized signs.",
+        "evidence": {
+          "audit_sha256": "767465f8f108fc6db951706565f0f74b5570ef1364eaa443802c41d3eeb52be0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f2c4b3523c654f753068c501f633f012693aa83c28010696db6bfbc94d26fd54"
+        },
+        "nonvacuity": "The two-mode vacuum has zero mean and covariance I_4/2, which satisfies the semidefinite condition. Both signs give expectation n factorial because the annihilation term kills the vacuum and the squared norm of the n-fold creation term is n factorial.",
+        "preparer": "site-publication-472288923cbacd91c5456eaeb2f87a3c7da1bd2b",
+        "reviewer": "site-review-cnIcQkt6k99gQEfAFhJzx_AvHcF8hCpbkT3IlXNWuJs",
+        "source_sha256": "e13aa5eec4e17f00ee410c25ad13d2508411d1a7a5f36879162537ecc7e2b7f1",
+        "target_digest": "bad34d4fc1a77a4a6b650d87ff284ac33c90f87b1035de090d8df050fc3ff486"
+      },
       "source": {
         "authors": [
           "E. Shchukin",
@@ -35,7 +59,7 @@
         "revision": "472288923cbacd91c5456eaeb2f87a3c7da1bd2b",
         "sha256": "e13aa5eec4e17f00ee410c25ad13d2508411d1a7a5f36879162537ecc7e2b7f1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bad34d4fc1a77a4a6b650d87ff284ac33c90f87b1035de090d8df050fc3ff486"
     }
   }
