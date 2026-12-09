@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The semidefinite inequality permits singular corrected covariance matrices. In particular the vacuum at Sigma equal to I_4/2 and arbitrary displacements of it qualify.",
+      "clause": "physical-gaussian-state",
+      "conclusion": "Equations (E1) and (E2) specify precisely the physical Gaussian states through m and Sigma. The encoded class includes arbitrary displacement and inseparable Gaussian states as required by the conjecture.",
+      "definitions": "Fin 4 follows the source order x_a, x_b, p_a, p_b. Omega has positive entries at (0,2) and (1,3) and negative entries at their transposes. Adding i Omega/2 to the symmetric covariance gives the ordered centered second moment.",
+      "dependencies": "Appendix E defines the characteristic function and means in (E1), gives necessity and sufficiency of the matrix criterion in (E2), and identifies the symmetrized covariance in (E4). Lean uses complex conjugation in the test of the Hermitian form.",
+      "hypotheses": "Real symmetry makes the corrected covariance Hermitian. For each complex z the Hermitian quadratic form is real, so the Lean test of its real part for nonnegativity is the positive semidefinite criterion of (E2).",
+      "nonvacuity": "For Sigma equal to I_4/2, writing z in position and momentum blocks x and p makes the quadratic form half the squared norm of x + i p. The physicality premise therefore holds for the vacuum covariance.",
+      "quantifiers": "The target ranges over every real four-vector m and every real 4 by 4 matrix Sigma satisfying physicality. Appendix E states that m is unrestricted.",
+      "scope_and_credit": "The phase-space convention and physical model come from Appendix E by Shchukin and van Loock. The frozen definitions encode this domain for the higher-order Gaussian clause of their final paragraph in Section III.B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word has expectation one. Initial fuel equals the word length, and each recursion removes one or two letters, so a nonempty word never reaches the zero-fuel branch on a target evaluation.",
+      "clause": "ordered-mode-expectation",
+      "conclusion": "Differentiating once per word position selects partitions into singleton means and ordered covariance pairs. The recursion either takes the first letter as a singleton or pairs it with one later occurrence and evaluates the remaining word in its original order.",
+      "definitions": "The mode coefficients at (0,2) and (1,3) are 1 and i divided by sqrt(2), and the adjoints replace i by -i. The selected covariance is bilinear in the two coefficient vectors to evaluate the ordered product.",
+      "dependencies": "Appendix E gives the Gaussian exponential in (E1), the ordered BCH identity before (E3), and the ordered derivatives and covariance in (E3) and (E4). For a product of exponentials of linear forms the scalar BCH correction applies formally to these derivatives.",
+      "hypotheses": "For canonical quadratures the commutators of linear forms are scalars. In the ordered moment generating series their BCH contribution adds half the ordered commutator to the pair coefficient from the symmetric Gaussian covariance.",
+      "nonvacuity": "The displaced vacuum provides admissible nonzero means. In such states the singleton branch contributes and retains the uncentered moments required for the two mode operators in (79a).",
+      "quantifiers": "The moment function takes arbitrary real means and physical covariances and evaluates ordered words. The four words used by the target each contain two blocks of length n.",
+      "scope_and_credit": "The two-mode operators and their order are those of Section III.B. The Lean recursion implements their moments for the Gaussian family defined by Shchukin and van Loock, with arbitrary means carried through the singleton branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order three the target starts at total degree six. Theorem 4 gives the centered degree-four case. At first power the squeezed vacuum of Theorem 1 violates the corresponding bound for a matching sign.",
+      "clause": "gaussian-factorial-bound",
+      "conclusion": "The expectation is real because the displayed product is B adjoint times B for B equal to a to the n plus s times b adjoint to the n. The Lean real part of the expansion is at least the real cast of n factorial, matching (79a).",
+      "definitions": "The four products evaluated in Lean have word order aAdj followed by a, aAdj followed by bAdj, b followed by a, and b followed by bAdj. The two mixed products have coefficient s and the last has coefficient s squared equal to one.",
+      "dependencies": "The target uses the local definitions of physicality and ordered moments. The formula, signs and factorial come from Theorem 5, and the Gaussian extension and greater-than-fourth-order scope come from Section III.B and the introduction.",
+      "hypotheses": "The Gaussian state must satisfy the physicality predicate, with arbitrary mean. There is no added hypothesis of separability, zero mean, or pure Gaussian covariance in the frozen universal statement.",
+      "nonvacuity": "In the two-mode vacuum, B applied to the vacuum is the signed n-particle excitation of mode b with squared norm n factorial. Equality in (79a) occurs there for every admitted n and both signs.",
+      "quantifiers": "For every physical Gaussian parameter pair, the proposition quantifies every natural power n at least three and both real signs s equal to one or minus one. The signs are identical in the two factors.",
+      "scope_and_credit": "The conjecture is the first clause on p. 10 by E. Shchukin and P. van Loock. Theorem 5 supplies the separable restriction, and their same-paragraph second clause concerns the sharpness of the all-state zero bound in (79b).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f2c4b3523c654f753068c501f633f012693aa83c28010696db6bfbc94d26fd54",
+  "repository": "lean4human/L4H-20261209-172132-761F-ShchukinVanLoockGaussianHigherEPRFactorialBound",
+  "reviewer_operation": "site-review-cnIcQkt6k99gQEfAFhJzx_AvHcF8hCpbkT3IlXNWuJs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The three clauses cover the full frozen obligation. The physical Gaussian domain is characterized by (E1), (E2) and (E4). The ordered moments follow the commutator convention and derivative method of (E3). The remaining clause quantifies both signs and every power with total order greater than four, and preserves the uncentered product and n factorial lower bound of (79a). The first sentence of the final paragraph of Section III.B assigns the Gaussian assertion to (79a) and the zero-infimum assertion to (79b). The latter is a separate proposition with finite-state witness evidence. Theorem 5 covers separable states, Theorem 4 and Appendix E cover the centered fourth-order Gaussian case, and the paper reports numerical checks for higher orders.",
+  "source_digest": "e13aa5eec4e17f00ee410c25ad13d2508411d1a7a5f36879162537ecc7e2b7f1",
+  "target_id": "proposition"
+}
