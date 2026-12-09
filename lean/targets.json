@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-172132-761F-ShchukinVanLoockGaussianHigherEPRFactorialBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\rho$ be any physical bipartite Gaussian state of two bosonic modes, including inseparable states. For each integer $n\\ge 3$ and each $s\\in\\{-1,1\\}$, does Eq. (79a) hold?\n$$\n\\left\\langle\n\\bigl((\\hat a^\\dagger)^n+s\\hat b^n\\bigr)\n\\bigl(\\hat a^n+s(\\hat b^\\dagger)^n\\bigr)\n\\right\\rangle_\\rho \\ge n!.\n$$",
+          "title": "Shchukin–van Loock conjecture on the higher-order EPR factorial bound for Gaussian states",
+          "value": "If the conjecture holds, violating Eq. (79a) at total order $2n>4$ certifies both entanglement and non-Gaussianity. The authors give violating states in Eqs. (80)–(84)."
+        },
+        "zh": {
+          "statement": "设 $\\rho$ 为任意物理的双模玻色高斯态，允许不可分态。对每个整数 $n\\ge 3$ 和每个 $s\\in\\{-1,1\\}$，式 (79a) 是否成立？\n$$\n\\left\\langle\n\\bigl((\\hat a^\\dagger)^n+s\\hat b^n\\bigr)\n\\bigl(\\hat a^n+s(\\hat b^\\dagger)^n\\bigr)\n\\right\\rangle_\\rho \\ge n!.\n$$",
+          "title": "Shchukin–van Loock 高斯态高阶 EPR 阶乘下界猜想",
+          "value": "若猜想成立，在总阶数 $2n>4$ 违反式 (79a) 可同时证实纠缠和非高斯性。作者在式 (80)–(84) 中给出了违反该界的态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "E. Shchukin",
+          "P. van Loock"
+        ],
+        "locator": "§III.B, p. 10, final paragraph before §IV, first clause of “Our conjecture”. The inequality is Eq. (79a) in Theorem 5, p. 9. See §I, p. 1, for the greater-than-fourth-order scope.",
+        "path": "README.md",
+        "prior_credit": "Shchukin and van Loock prove the centered $n=2$ Gaussian bound in Theorem 4 and Appendix E and give the all-order separable-state bound in Theorem 5. They report numerical checks of the higher-order conjecture on p. 10 and leave a rigorous proof open in arXiv:1511.08444v1.",
+        "revision": "472288923cbacd91c5456eaeb2f87a3c7da1bd2b",
+        "sha256": "e13aa5eec4e17f00ee410c25ad13d2508411d1a7a5f36879162537ecc7e2b7f1"
+      },
+      "state": "preparing",
+      "target_digest": "bad34d4fc1a77a4a6b650d87ff284ac33c90f87b1035de090d8df050fc3ff486"
+    }
+  }
 }
