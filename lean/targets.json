@@ -24,6 +24,30 @@
           "value": "若猜想成立，在总阶数 $2n>4$ 违反式 (79a) 可同时证实纠缠和非高斯性。作者在式 (80)–(84) 中给出了违反该界的态。"
         }
       },
+      "review": {
+        "boundary_cases": "The first allowed order has n equal to three. The covariance guard includes its semidefinite boundary and the factorial bound includes equality. The centered fourth-order result and the non-Gaussian example family are credited in their own ranges.",
+        "correspondence": {
+          "conclusion": "The target compares the real expectation of the ordered adjoint-product to the real factorial with the factorial on the lower side, as in Eq. (79a).",
+          "correspondence": "A product of exponentials of linear quadratures has a Gaussian generating function with the scalar commutator correction. Its mixed derivatives produce precisely the ordered singleton and pair recursion. The four word concatenations then expand the adjoint-product with a common sign and squared-sign coefficient one.",
+          "definitions": "Appendix E, p. 15 defines Gaussian states by Eq. (E1), the symmetrized covariance in Eq. (E4), and the physical covariance criterion in Eq. (E2). The frozen manuscript fixes the corresponding quadrature and mode conventions.",
+          "hypotheses": "Lean universally quantifies the real mean and real symmetric covariance subject to Eq. (E2). It separately requires a natural order at least three and a sign equal to positive or negative one.",
+          "reviewer": "site-review-dWsRvuGav4fS1YFpeLjmTf08dUOXAKXPzkMPhkhjUzI",
+          "scope": "The review covers the Gaussian factorial conjecture for every physical two-mode Gaussian state at each order above four in total degree. The zero-bound sharpness conjecture from the second clause is registered on its own.",
+          "source_statement": "The first clause of the conjecture in §III.B, p. 10 asks whether Eq. (79a) holds for all Gaussian states, explicitly including inseparable ones. Section I, p. 1 and the discussion following Theorem 4 specify orders above four."
+        },
+        "dependencies": "The mathematical correspondence uses the scalar canonical commutators, the Gaussian characteristic function and its physicality criterion in Appendix E, and the ordered generating-function convention. The target imports Mathlib for the finite algebraic definitions.",
+        "domains": "Finite real four-vectors encode all means, real symmetric four-by-four matrices encode covariances, and complex four-vectors test Hermitian positive semidefiniteness. The upper order is unrestricted and the sign domain has two elements.",
+        "evidence": {
+          "audit_sha256": "283be692d3c7f2c8b12a219e4c8a3fe0da9b5d8d5e21f0d0e65606af2d8038e2",
+          "owner_pull_request": 2,
+          "proposal_sha256": "228394f6a484aba40023f366a55226b0d76775b5e275b8db5a51c6319772b3ff"
+        },
+        "nonvacuity": "The two-mode vacuum supplies admissible data with zero mean and covariance one half the identity. Its only nonzero term in the displayed expectation is the b annihilation word followed by the b creation word, with value n factorial for both signs.",
+        "preparer": "site-publication-216d3e6646715de26b0fa9c233f53f4f6daf068f",
+        "reviewer": "site-review-dWsRvuGav4fS1YFpeLjmTf08dUOXAKXPzkMPhkhjUzI",
+        "source_sha256": "ce224032da04af2333f0401241cb0a7c26218dc3ab6ef0dad4b922b918fbcd01",
+        "target_digest": "adcd8d8bbc90fc47531e12e84984da0a660e7aa3b3e322724c5fc6e753d71caa"
+      },
       "source": {
         "authors": [
           "E. Shchukin",
@@ -35,7 +59,7 @@
         "revision": "216d3e6646715de26b0fa9c233f53f4f6daf068f",
         "sha256": "ce224032da04af2333f0401241cb0a7c26218dc3ab6ef0dad4b922b918fbcd01"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "adcd8d8bbc90fc47531e12e84984da0a660e7aa3b3e322724c5fc6e753d71caa"
     }
   }
