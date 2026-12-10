@@ -10,15 +10,15 @@ noncomputable def shchukinVanLoockOmega (i j : Fin 4) : ℝ :=
 
 /-- The ordered centered second moment of two quadratures from Eq. (E2). -/
 noncomputable def shchukinVanLoockOrderedCovariance
-    (Σ : Matrix (Fin 4) (Fin 4) ℝ) (i j : Fin 4) : ℂ :=
-  Complex.ofReal (Σ i j) + Complex.I * Complex.ofReal (shchukinVanLoockOmega i j) / 2
+    (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) (i j : Fin 4) : ℂ :=
+  Complex.ofReal (covarianceMatrix i j) + Complex.I * Complex.ofReal (shchukinVanLoockOmega i j) / 2
 
 /-- Real symmetry and the Gaussian physicality condition of Eq. (E2). -/
-def shchukinVanLoockPhysical (Σ : Matrix (Fin 4) (Fin 4) ℝ) : Prop :=
-  (∀ i j, Σ i j = Σ j i) ∧
+def shchukinVanLoockPhysical (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) : Prop :=
+  (∀ i j, covarianceMatrix i j = covarianceMatrix j i) ∧
     ∀ z : Fin 4 → ℂ,
       0 ≤ (∑ i : Fin 4, ∑ j : Fin 4,
-        star (z i) * shchukinVanLoockOrderedCovariance Σ i j * z j).re
+        star (z i) * shchukinVanLoockOrderedCovariance covarianceMatrix i j * z j).re
 
 /-- Choose one occurrence and keep the other letters in their original order. -/
 def shchukinVanLoockPairChoices {α : Type} : List α → List (α × List α)
@@ -38,10 +38,10 @@ noncomputable def shchukinVanLoockWick {α : Type}
 
 /-- Gaussian expectation of an ordered word of linear combinations of quadratures. -/
 noncomputable def shchukinVanLoockMoment (m : Fin 4 → ℝ)
-    (Σ : Matrix (Fin 4) (Fin 4) ℝ) (word : List (Fin 4 → ℂ)) : ℂ :=
+    (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) (word : List (Fin 4 → ℂ)) : ℂ :=
   let mean := fun u : Fin 4 → ℂ => ∑ i : Fin 4, u i * Complex.ofReal (m i)
   let cov := fun (u v : Fin 4 → ℂ) => ∑ i : Fin 4, ∑ j : Fin 4,
-    u i * shchukinVanLoockOrderedCovariance Σ i j * v j
+    u i * shchukinVanLoockOrderedCovariance covarianceMatrix i j * v j
   shchukinVanLoockWick mean cov word.length word
 
 /-- Coefficients of (R_q + phase * R_p) / sqrt(2) for phase equal to i or -i. -/
@@ -50,19 +50,19 @@ noncomputable def shchukinVanLoockMode (q p : Fin 4) (phase : ℂ) (i : Fin 4) :
 
 /-- The left-hand side of Eq. (79a) for sign s equal to 1 or -1. -/
 noncomputable def shchukinVanLoockFactorialMoment (m : Fin 4 → ℝ)
-    (Σ : Matrix (Fin 4) (Fin 4) ℝ) (n : ℕ) (s : ℝ) : ℝ :=
+    (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) (n : ℕ) (s : ℝ) : ℝ :=
   let a := List.replicate n (shchukinVanLoockMode 0 2 Complex.I)
   let aAdj := List.replicate n (shchukinVanLoockMode 0 2 (-Complex.I))
   let b := List.replicate n (shchukinVanLoockMode 1 3 Complex.I)
   let bAdj := List.replicate n (shchukinVanLoockMode 1 3 (-Complex.I))
-  let moment := shchukinVanLoockMoment m Σ
+  let moment := shchukinVanLoockMoment m covarianceMatrix
   (moment (aAdj ++ a) +
     Complex.ofReal s * (moment (aAdj ++ bAdj) + moment (b ++ a)) +
     moment (b ++ bAdj)).re
 
 /-- The Gaussian-state clause of the conjecture in arXiv:1511.08444v1, p. 10. -/
 def wishpool_target_prop : Prop :=
-  ∀ (m : Fin 4 → ℝ) (Σ : Matrix (Fin 4) (Fin 4) ℝ),
-    shchukinVanLoockPhysical Σ →
+  ∀ (m : Fin 4 → ℝ) (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ),
+    shchukinVanLoockPhysical covarianceMatrix →
       ∀ (n : ℕ), 3 ≤ n → ∀ (s : ℝ), (s = 1 ∨ s = -1) →
-        (n.factorial : ℝ) ≤ shchukinVanLoockFactorialMoment m Σ n s
+        (n.factorial : ℝ) ≤ shchukinVanLoockFactorialMoment m covarianceMatrix n s

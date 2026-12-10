@@ -24,6 +24,26 @@ $$
 $$
 The mode operators are $\hat a=(\hat x_a+i\hat p_a)/\sqrt{2}$ and $\hat b=(\hat x_b+i\hat p_b)/\sqrt{2}$. The brackets denote the expectation in $\rho$ with the operator order displayed in the formula.
 
+## Source attribution
+
+Authors: E. Shchukin, P. van Loock
+
+Location: §III.B, p. 10, final paragraph before §IV, first clause of “Our conjecture”. The inequality is Eq. (79a) in Theorem 5, p. 9. See §I, p. 1, for the greater-than-fourth-order scope.
+
+Shchukin and van Loock prove the centered $n=2$ Gaussian bound in Theorem 4 and Appendix E and give the all-order separable-state bound in Theorem 5. They report numerical checks of the higher-order conjecture on p. 10 and leave a rigorous proof open in arXiv:1511.08444v1.
+
+Previous manuscript commit: `472288923cbacd91c5456eaeb2f87a3c7da1bd2b`
+
+## 中文题面
+
+设 $\rho$ 为任意物理的双模玻色高斯态，允许不可分态。对每个整数 $n\ge 3$ 和每个 $s\in\{-1,1\}$，式 (79a) 是否成立？
+$$
+\left\langle
+\bigl((\hat a^\dagger)^n+s\hat b^n\bigr)
+\bigl(\hat a^n+s(\hat b^\dagger)^n\bigr)
+\right\rangle_\rho \ge n!.
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
