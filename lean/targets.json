@@ -32,11 +32,11 @@
         "locator": "§III.B, p. 10, final paragraph before §IV, first clause of “Our conjecture”. The inequality is Eq. (79a) in Theorem 5, p. 9. See §I, p. 1, for the greater-than-fourth-order scope.",
         "path": "README.md",
         "prior_credit": "Shchukin and van Loock prove the centered $n=2$ Gaussian bound in Theorem 4 and Appendix E and give the all-order separable-state bound in Theorem 5. They report numerical checks of the higher-order conjecture on p. 10 and leave a rigorous proof open in arXiv:1511.08444v1.",
-        "revision": "472288923cbacd91c5456eaeb2f87a3c7da1bd2b",
-        "sha256": "e13aa5eec4e17f00ee410c25ad13d2508411d1a7a5f36879162537ecc7e2b7f1"
+        "revision": "216d3e6646715de26b0fa9c233f53f4f6daf068f",
+        "sha256": "ce224032da04af2333f0401241cb0a7c26218dc3ab6ef0dad4b922b918fbcd01"
       },
       "state": "preparing",
-      "target_digest": "bad34d4fc1a77a4a6b650d87ff284ac33c90f87b1035de090d8df050fc3ff486"
+      "target_digest": "adcd8d8bbc90fc47531e12e84984da0a660e7aa3b3e322724c5fc6e753d71caa"
     }
   }
 }
