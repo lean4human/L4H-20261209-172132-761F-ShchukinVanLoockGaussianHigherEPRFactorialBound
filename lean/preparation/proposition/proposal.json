@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\rho$ be any physical bipartite Gaussian state of two bosonic modes, including inseparable states.",
+      "id": "gaussian-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m : Fin 4 → ℝ) (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ),\n    shchukinVanLoockPhysical covarianceMatrix →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\hat R=(\\hat x_a,\\hat x_b,\\hat p_a,\\hat p_b)^{\\mathsf T}$ in the convention $[\\hat R_j,\\hat R_k]=i\\Omega_{jk}$, where $\\Omega=\\begin{pmatrix}0&I_2\\\\-I_2&0\\end{pmatrix}$ and $I_2$ is the $2\\times2$ identity.",
+      "id": "quadrature-convention",
+      "lean_fragment": "/-- The commutator matrix in the quadrature order (x_a, x_b, p_a, p_b). -/\nnoncomputable def shchukinVanLoockOmega (i j : Fin 4) : ℝ :=\n  if (i = 0 ∧ j = 2) ∨ (i = 1 ∧ j = 3) then 1\n  else if (i = 2 ∧ j = 0) ∨ (i = 3 ∧ j = 1) then -1\n  else 0\n\n/-- The ordered centered second moment of two quadratures from Eq. (E2). -/\nnoncomputable def shchukinVanLoockOrderedCovariance\n    (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) (i j : Fin 4) : ℂ :=\n  Complex.ofReal (covarianceMatrix i j) + Complex.I * Complex.ofReal (shchukinVanLoockOmega i j) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real symmetric covariance matrix $\\Sigma$ satisfies $\\Sigma+\\tfrac{i}{2}\\Omega\\succeq 0$, and the mean $m\\in\\mathbb R^4$ is arbitrary.",
+      "id": "physicality",
+      "lean_fragment": "/-- The ordered centered second moment of two quadratures from Eq. (E2). -/\nnoncomputable def shchukinVanLoockOrderedCovariance\n    (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) (i j : Fin 4) : ℂ :=\n  Complex.ofReal (covarianceMatrix i j) + Complex.I * Complex.ofReal (shchukinVanLoockOmega i j) / 2\n\n/-- Real symmetry and the Gaussian physicality condition of Eq. (E2). -/\ndef shchukinVanLoockPhysical (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) : Prop :=\n  (∀ i j, covarianceMatrix i j = covarianceMatrix j i) ∧\n    ∀ z : Fin 4 → ℂ,\n      0 ≤ (∑ i : Fin 4, ∑ j : Fin 4,\n        star (z i) * shchukinVanLoockOrderedCovariance covarianceMatrix i j * z j).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The characteristic function is\n$$\n\\bigl\\langle e^{i t^{\\mathsf T}\\hat R}\\bigr\\rangle_\\rho\n=\\exp\\bigl(i t^{\\mathsf T}m-\\tfrac{1}{2}t^{\\mathsf T}\\Sigma t\\bigr),\n\\qquad t\\in\\mathbb R^4.\n$$",
+      "id": "gaussian-moments",
+      "lean_fragment": "/-- Choose one occurrence and keep the other letters in their original order. -/\ndef shchukinVanLoockPairChoices {α : Type} : List α → List (α × List α)\n  | [] => []\n  | x :: xs => (x, xs) :: (shchukinVanLoockPairChoices xs).map\n      (fun (y, ys) => (y, x :: ys))\n\n/-- Ordered Gaussian moments sum over singletons and pairs. Fuel bounds word length. -/\nnoncomputable def shchukinVanLoockWick {α : Type}\n    (mean : α → ℂ) (cov : α → α → ℂ) : ℕ → List α → ℂ\n  | _, [] => 1\n  | 0, _ :: _ => 0\n  | fuel + 1, x :: xs =>\n      mean x * shchukinVanLoockWick mean cov fuel xs +\n        ((shchukinVanLoockPairChoices xs).map\n          (fun (y, ys) => cov x y * shchukinVanLoockWick mean cov fuel ys)).sum\n\n/-- Gaussian expectation of an ordered word of linear combinations of quadratures. -/\nnoncomputable def shchukinVanLoockMoment (m : Fin 4 → ℝ)\n    (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) (word : List (Fin 4 → ℂ)) : ℂ :=\n  let mean := fun u : Fin 4 → ℂ => ∑ i : Fin 4, u i * Complex.ofReal (m i)\n  let cov := fun (u v : Fin 4 → ℂ) => ∑ i : Fin 4, ∑ j : Fin 4,\n    u i * shchukinVanLoockOrderedCovariance covarianceMatrix i j * v j\n  shchukinVanLoockWick mean cov word.length word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The mode operators are $\\hat a=(\\hat x_a+i\\hat p_a)/\\sqrt{2}$ and $\\hat b=(\\hat x_b+i\\hat p_b)/\\sqrt{2}$.",
+      "id": "mode-operators",
+      "lean_fragment": "noncomputable def shchukinVanLoockMode (q p : Fin 4) (phase : ℂ) (i : Fin 4) : ℂ :=\n  (if i = q then 1 else if i = p then phase else 0) / Complex.ofReal (Real.sqrt 2)\n\n/-- The left-hand side of Eq. (79a) for sign s equal to 1 or -1. -/\nnoncomputable def shchukinVanLoockFactorialMoment (m : Fin 4 → ℝ)\n    (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) (n : ℕ) (s : ℝ) : ℝ :=\n  let a := List.replicate n (shchukinVanLoockMode 0 2 Complex.I)\n  let aAdj := List.replicate n (shchukinVanLoockMode 0 2 (-Complex.I))\n  let b := List.replicate n (shchukinVanLoockMode 1 3 Complex.I)\n  let bAdj := List.replicate n (shchukinVanLoockMode 1 3 (-Complex.I))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 3$ and each $s\\in\\{-1,1\\}$, does Eq. (79a) hold?",
+      "id": "order-and-sign",
+      "lean_fragment": "      ∀ (n : ℕ), 3 ≤ n → ∀ (s : ℝ), (s = 1 ∨ s = -1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left\\langle\n\\bigl((\\hat a^\\dagger)^n+s\\hat b^n\\bigr)\n\\bigl(\\hat a^n+s(\\hat b^\\dagger)^n\\bigr)\n\\right\\rangle_\\rho \\ge n!.\n$$",
+      "id": "factorial-inequality",
+      "lean_fragment": "  (moment (aAdj ++ a) +\n    Complex.ofReal s * (moment (aAdj ++ bAdj) + moment (b ++ a)) +\n    moment (b ++ bAdj)).re\n\n/-- The Gaussian-state clause of the conjecture in arXiv:1511.08444v1, p. 10. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : Fin 4 → ℝ) (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ),\n    shchukinVanLoockPhysical covarianceMatrix →\n      ∀ (n : ℕ), 3 ≤ n → ∀ (s : ℝ), (s = 1 ∨ s = -1) →\n        (n.factorial : ℝ) ≤ shchukinVanLoockFactorialMoment m covarianceMatrix n s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-216d3e6646715de26b0fa9c233f53f4f6daf068f",
+  "reading": {
+    "en": {
+      "contribution": "The proposition fixes the Gaussian clause of Eq. (79a) for arbitrary means, all physical two-mode covariances, both signs and orders of total degree greater than four. The ordered Gaussian moments retain the displayed placement of creation and annihilation operators.",
+      "credit": "E. Shchukin and P. van Loock posed the Gaussian clause in §III.B of arXiv:1511.08444v1. They prove the centered fourth-order Gaussian case in Theorem 4 and Appendix E and the all-order separable-state bound in Theorem 5. They report numerical checks for the higher-order conjecture.",
+      "motivation": "A violation of the higher-order factorial threshold already witnesses entanglement by Theorem 5. If the Gaussian conjecture holds, the same violation also witnesses non-Gaussianity.",
+      "statement": "Let $\\rho$ be any physical bipartite Gaussian state of two bosonic modes, including inseparable states. For each integer $n\\ge 3$ and each $s\\in\\{-1,1\\}$, does Eq. (79a) hold?\n$$\n\\left\\langle\n\\bigl((\\hat a^\\dagger)^n+s\\hat b^n\\bigr)\n\\bigl(\\hat a^n+s(\\hat b^\\dagger)^n\\bigr)\n\\right\\rangle_\\rho \\ge n!.\n$$",
+      "title": "Shchukin–van Loock conjecture on the higher-order EPR factorial bound for Gaussian states"
+    },
+    "zh": {
+      "contribution": "命题刻画式 (79a) 的高斯态子问，涵盖任意均值、所有物理双模协方差、两种符号和总阶数大于四的情形。有序高斯矩保留公式中产生算符与湮灭算符的位置。",
+      "credit": "E. Shchukin 与 P. van Loock 在 arXiv:1511.08444v1 第 III.B 节提出高斯态子问。他们在定理 4 和附录 E 证明中心化四阶结果，在定理 5 证明可分态的全阶数下界，并报告高阶猜想的数值检验。",
+      "motivation": "定理 5 允许用违反高阶阶乘下界来检验纠缠。若高斯态猜想成立，同一次违反也能检验非高斯性。",
+      "statement": "设 $\\rho$ 为任意物理的双模玻色高斯态，允许不可分态。对每个整数 $n\\ge 3$ 和每个 $s\\in\\{-1,1\\}$，式 (79a) 是否成立？\n$$\n\\left\\langle\n\\bigl((\\hat a^\\dagger)^n+s\\hat b^n\\bigr)\n\\bigl(\\hat a^n+s(\\hat b^\\dagger)^n\\bigr)\n\\right\\rangle_\\rho \\ge n!.\n$$",
+      "title": "Shchukin–van Loock 高斯态高阶 EPR 阶乘下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-172132-761F-ShchukinVanLoockGaussianHigherEPRFactorialBound",
+  "review_scope": {
+    "boundary_cases": "The first allowed order has n equal to three. The covariance guard includes its semidefinite boundary and the factorial bound includes equality. The centered fourth-order result and the non-Gaussian example family are credited in their own ranges.",
+    "correspondence": {
+      "conclusion": "The target compares the real expectation of the ordered adjoint-product to the real factorial with the factorial on the lower side, as in Eq. (79a).",
+      "correspondence": "A product of exponentials of linear quadratures has a Gaussian generating function with the scalar commutator correction. Its mixed derivatives produce precisely the ordered singleton and pair recursion. The four word concatenations then expand the adjoint-product with a common sign and squared-sign coefficient one.",
+      "definitions": "Appendix E, p. 15 defines Gaussian states by Eq. (E1), the symmetrized covariance in Eq. (E4), and the physical covariance criterion in Eq. (E2). The frozen manuscript fixes the corresponding quadrature and mode conventions.",
+      "hypotheses": "Lean universally quantifies the real mean and real symmetric covariance subject to Eq. (E2). It separately requires a natural order at least three and a sign equal to positive or negative one.",
+      "reviewer": "site-review-dWsRvuGav4fS1YFpeLjmTf08dUOXAKXPzkMPhkhjUzI",
+      "scope": "The review covers the Gaussian factorial conjecture for every physical two-mode Gaussian state at each order above four in total degree. The zero-bound sharpness conjecture from the second clause is registered on its own.",
+      "source_statement": "The first clause of the conjecture in §III.B, p. 10 asks whether Eq. (79a) holds for all Gaussian states, explicitly including inseparable ones. Section I, p. 1 and the discussion following Theorem 4 specify orders above four."
+    },
+    "dependencies": "The mathematical correspondence uses the scalar canonical commutators, the Gaussian characteristic function and its physicality criterion in Appendix E, and the ordered generating-function convention. The target imports Mathlib for the finite algebraic definitions.",
+    "domains": "Finite real four-vectors encode all means, real symmetric four-by-four matrices encode covariances, and complex four-vectors test Hermitian positive semidefiniteness. The upper order is unrestricted and the sign domain has two elements.",
+    "nonvacuity": "The two-mode vacuum supplies admissible data with zero mean and covariance one half the identity. Its only nonzero term in the displayed expectation is the b annihilation word followed by the b creation word, with value n factorial for both signs.",
+    "preparer": "site-publication-216d3e6646715de26b0fa9c233f53f4f6daf068f",
+    "reviewer": "site-review-dWsRvuGav4fS1YFpeLjmTf08dUOXAKXPzkMPhkhjUzI",
+    "source_sha256": "ce224032da04af2333f0401241cb0a7c26218dc3ab6ef0dad4b922b918fbcd01",
+    "target_digest": "adcd8d8bbc90fc47531e12e84984da0a660e7aa3b3e322724c5fc6e753d71caa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "E. Shchukin",
+      "P. van Loock"
+    ],
+    "locator": "§III.B, p. 10, final paragraph before §IV, first clause of “Our conjecture”. The inequality is Eq. (79a) in Theorem 5, p. 9. See §I, p. 1, for the greater-than-fourth-order scope.",
+    "path": "README.md",
+    "prior_credit": "Shchukin and van Loock prove the centered $n=2$ Gaussian bound in Theorem 4 and Appendix E and give the all-order separable-state bound in Theorem 5. They report numerical checks of the higher-order conjecture on p. 10 and leave a rigorous proof open in arXiv:1511.08444v1.",
+    "revision": "216d3e6646715de26b0fa9c233f53f4f6daf068f",
+    "sha256": "ce224032da04af2333f0401241cb0a7c26218dc3ab6ef0dad4b922b918fbcd01"
+  },
+  "source_digest": "ce224032da04af2333f0401241cb0a7c26218dc3ab6ef0dad4b922b918fbcd01",
+  "sources": {
+    "README.md": {
+      "sha256": "ce224032da04af2333f0401241cb0a7c26218dc3ab6ef0dad4b922b918fbcd01"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The commutator matrix in the quadrature order (x_a, x_b, p_a, p_b). -/\nnoncomputable def shchukinVanLoockOmega (i j : Fin 4) : ℝ :=\n  if (i = 0 ∧ j = 2) ∨ (i = 1 ∧ j = 3) then 1\n  else if (i = 2 ∧ j = 0) ∨ (i = 3 ∧ j = 1) then -1\n  else 0\n\n/-- The ordered centered second moment of two quadratures from Eq. (E2). -/\nnoncomputable def shchukinVanLoockOrderedCovariance\n    (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) (i j : Fin 4) : ℂ :=\n  Complex.ofReal (covarianceMatrix i j) + Complex.I * Complex.ofReal (shchukinVanLoockOmega i j) / 2\n\n/-- Real symmetry and the Gaussian physicality condition of Eq. (E2). -/\ndef shchukinVanLoockPhysical (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) : Prop :=\n  (∀ i j, covarianceMatrix i j = covarianceMatrix j i) ∧\n    ∀ z : Fin 4 → ℂ,\n      0 ≤ (∑ i : Fin 4, ∑ j : Fin 4,\n        star (z i) * shchukinVanLoockOrderedCovariance covarianceMatrix i j * z j).re\n\n/-- Choose one occurrence and keep the other letters in their original order. -/\ndef shchukinVanLoockPairChoices {α : Type} : List α → List (α × List α)\n  | [] => []\n  | x :: xs => (x, xs) :: (shchukinVanLoockPairChoices xs).map\n      (fun (y, ys) => (y, x :: ys))\n\n/-- Ordered Gaussian moments sum over singletons and pairs. Fuel bounds word length. -/\nnoncomputable def shchukinVanLoockWick {α : Type}\n    (mean : α → ℂ) (cov : α → α → ℂ) : ℕ → List α → ℂ\n  | _, [] => 1\n  | 0, _ :: _ => 0\n  | fuel + 1, x :: xs =>\n      mean x * shchukinVanLoockWick mean cov fuel xs +\n        ((shchukinVanLoockPairChoices xs).map\n          (fun (y, ys) => cov x y * shchukinVanLoockWick mean cov fuel ys)).sum\n\n/-- Gaussian expectation of an ordered word of linear combinations of quadratures. -/\nnoncomputable def shchukinVanLoockMoment (m : Fin 4 → ℝ)\n    (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) (word : List (Fin 4 → ℂ)) : ℂ :=\n  let mean := fun u : Fin 4 → ℂ => ∑ i : Fin 4, u i * Complex.ofReal (m i)\n  let cov := fun (u v : Fin 4 → ℂ) => ∑ i : Fin 4, ∑ j : Fin 4,\n    u i * shchukinVanLoockOrderedCovariance covarianceMatrix i j * v j\n  shchukinVanLoockWick mean cov word.length word\n\n/-- Coefficients of (R_q + phase * R_p) / sqrt(2) for phase equal to i or -i. -/\nnoncomputable def shchukinVanLoockMode (q p : Fin 4) (phase : ℂ) (i : Fin 4) : ℂ :=\n  (if i = q then 1 else if i = p then phase else 0) / Complex.ofReal (Real.sqrt 2)\n\n/-- The left-hand side of Eq. (79a) for sign s equal to 1 or -1. -/\nnoncomputable def shchukinVanLoockFactorialMoment (m : Fin 4 → ℝ)\n    (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ) (n : ℕ) (s : ℝ) : ℝ :=\n  let a := List.replicate n (shchukinVanLoockMode 0 2 Complex.I)\n  let aAdj := List.replicate n (shchukinVanLoockMode 0 2 (-Complex.I))\n  let b := List.replicate n (shchukinVanLoockMode 1 3 Complex.I)\n  let bAdj := List.replicate n (shchukinVanLoockMode 1 3 (-Complex.I))\n  let moment := shchukinVanLoockMoment m covarianceMatrix\n  (moment (aAdj ++ a) +\n    Complex.ofReal s * (moment (aAdj ++ bAdj) + moment (b ++ a)) +\n    moment (b ++ bAdj)).re\n\n/-- The Gaussian-state clause of the conjecture in arXiv:1511.08444v1, p. 10. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : Fin 4 → ℝ) (covarianceMatrix : Matrix (Fin 4) (Fin 4) ℝ),\n    shchukinVanLoockPhysical covarianceMatrix →\n      ∀ (n : ℕ), 3 ≤ n → ∀ (s : ℝ), (s = 1 ∨ s = -1) →\n        (n.factorial : ℝ) ≤ shchukinVanLoockFactorialMoment m covarianceMatrix n s\n",
+    "state": "preparing",
+    "target_digest": "adcd8d8bbc90fc47531e12e84984da0a660e7aa3b3e322724c5fc6e753d71caa"
+  },
+  "target_id": "proposition"
+}

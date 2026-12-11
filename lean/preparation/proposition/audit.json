@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Mixed and pure Gaussian states are covered. Singular positive semidefinite ordered covariance matrices satisfy the admissibility condition.",
+      "clause": "gaussian-domain",
+      "conclusion": "For each admissible Gaussian state the target asks for the Eq. (79a) factorial inequality at every listed order and sign.",
+      "definitions": "A physical two-mode Gaussian state is represented by its mean and symmetrized covariance from Appendix E, Eq. (E1). The state and its Gaussian moments are determined by these data.",
+      "dependencies": "Gaussian parametrization and its necessary and sufficient physicality test come from Appendix E, p. 15. The formal predicates use finite matrices over the reals and complexes.",
+      "hypotheses": "The symmetry and physicality condition of Eq. (E2) give the admissible covariance matrices. Every physical pair is included regardless of separability.",
+      "nonvacuity": "The two-mode vacuum has zero mean and covariance one half the four-by-four identity, which satisfies Eq. (E2).",
+      "quantifiers": "The target binds every real four-vector and real four-by-four covariance before taking any order or sign. The universal state quantifier thus includes arbitrary first moments.",
+      "scope_and_credit": "Shchukin and van Loock explicitly include inseparable Gaussian states in the first clause of their conjecture on p. 10. Their related separable-state theorem has its own scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries, different-mode pairs and same-kind pairs all have zero commutator under the specified quadrature order.",
+      "clause": "quadrature-convention",
+      "conclusion": "Lean assigns positive entries to the two position-before-momentum pairs and negative entries to the reverse pairs, giving the ordered covariance correction in Eq. (E2).",
+      "definitions": "Indices zero and one identify position quadratures of modes a and b. Indices two and three identify their corresponding momentum quadratures.",
+      "dependencies": "Appendix E defines the quadrature order and displays the imaginary off-diagonal entries in Eq. (E2). Equation (68) also uses the mode convention built from these quadratures.",
+      "hypotheses": "The canonical commutator convention gives the positive identity in the upper-right block of Omega and the negative identity in its lower-left block.",
+      "nonvacuity": "The position and momentum of mode a give Omega entry positive one, and the reversed pair gives negative one. These are the canonical one-mode commutators.",
+      "quantifiers": "The commutator matrix defines the bracket for every pair of indices in the ordered four-element quadrature list.",
+      "scope_and_credit": "The quadrature convention follows Shchukin and van Loock, with zero-based indexing in Lean for the four components they enumerate starting at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relation is semidefinite, so nonzero vectors with zero quadratic form and covariances on the physical boundary are allowed.",
+      "clause": "physicality",
+      "conclusion": "For a Hermitian matrix the quadratic form is real and its nonnegativity is exactly positive semidefiniteness. The target uses that predicate to restrict the domain of the lower bound.",
+      "definitions": "The ordered centered covariance equals the real symmetric covariance plus half the imaginary unit times Omega. The matrix is Hermitian because Omega is real and antisymmetric.",
+      "dependencies": "The criterion is Eq. (E2). The centered ordered second moment follows by adding half the commutator to the symmetrized covariance in Eq. (E4).",
+      "hypotheses": "Symmetry and the nonnegative quadratic form implement Eq. (E2) for admissible Gaussian covariance. The mean ranges freely over four real coordinates.",
+      "nonvacuity": "For the vacuum covariance, each position-momentum block gives one half the squared modulus of the corresponding position coordinate plus the imaginary unit times the momentum coordinate.",
+      "quantifiers": "Covariance symmetry is required for every matrix entry. The real quadratic-form inequality is required for every complex four-vector.",
+      "scope_and_credit": "Appendix E states necessity and sufficiency of Gaussian physicality and explicitly leaves the mean unrestricted. The Lean guard uses physicality for the higher-order conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word has expectation one. Starting with fuel equal to word length leaves enough fuel after a singleton removes one letter or a pair removes two.",
+      "clause": "gaussian-moments",
+      "conclusion": "The Lean recursion chooses the first letter as a singleton or pairs it with each later position. It preserves the remaining order and sums exactly the terms of the ordered Gaussian moment.",
+      "definitions": "For the ordered product of exponentials of linear quadratures, the characteristic function and the scalar commutator identity give a linear mean term and quadratic pair terms. A pair uses the covariance with its earlier letter first.",
+      "dependencies": "Equation (E1) and the ordered generating function preceding Eq. (E3) supply the convention. Scalar commutators give the same exponential-product identity for arbitrary linear quadrature words.",
+      "hypotheses": "The Gaussian characteristic function and canonical scalar commutators justify the expansion over singletons for means and pairs for centered contractions. Complex mode coefficients extend this formula by multilinearity.",
+      "nonvacuity": "A one-letter word returns its mean and a two-letter word returns the product of means plus its ordered covariance. These agree with the first two derivatives at the origin.",
+      "quantifiers": "Equation (E1) holds for each real four-vector t. Its derivatives and the scalar commutators determine the moments of each finite ordered word.",
+      "scope_and_credit": "Appendix E provides the characteristic function and ordered generating-function convention. The finite recursion expresses Gaussian moments used to state the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing the order when taking an adjoint still gives a word of identical adjoint letters in each power. The same mode indices apply for every power.",
+      "clause": "mode-operators",
+      "conclusion": "The four replicated words represent exactly the operator powers appearing in Eq. (79a), including both dagger placements.",
+      "definitions": "The linear form for each annihilation operator uses the corresponding position coefficient and positive imaginary momentum coefficient, divided by the square root of two. The adjoint uses the negative imaginary coefficient.",
+      "dependencies": "The mode normalization is the one used to go from quadratures to Eq. (68). The ordered second moments then contract those coefficients by bilinearity.",
+      "hypotheses": "The coefficients use Hermitian positions and momenta in the canonical two-mode convention, with mode a on indices zero and two and mode b on indices one and three.",
+      "nonvacuity": "In the vacuum representation the annihilation and creation coefficients give the expected zero and unit ordered two-point contractions for each mode.",
+      "quantifiers": "For each admissible power, the two mode words and their two adjoint words contain the given number of occurrences.",
+      "scope_and_credit": "The mode operators and their use in Eq. (79a) belong to Shchukin and van Loock's second approach using creation and annihilation operators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first covered order is the sixth total order. The fourth-order centered Gaussian result of Theorem 4 lies below the target range.",
+      "clause": "order-and-sign",
+      "conclusion": "The factorial inequality is required for each such order and for both choices of the common sign.",
+      "definitions": "Both operator factors have degree n and use the same sign. Thus the total order in the original terminology is twice n.",
+      "dependencies": "Section I and the discussion after Theorem 4 fix the order range. The common sign follows the paired plus-minus signs in Theorem 5.",
+      "hypotheses": "The order bound follows the greater-than-fourth-order scope on p. 1. The sign hypothesis fixes precisely the two alternatives printed in Eq. (79a).",
+      "nonvacuity": "The value n equal to three satisfies the order guard and both explicitly listed real signs satisfy the sign guard.",
+      "quantifiers": "The target takes every natural n with n at least three and every real s equal to positive or negative one. The natural order domain equals the stated integer domain under that lower bound.",
+      "scope_and_credit": "The paper authors frame this as the higher-order continuation of their fourth-order result. The frozen goal concerns the Gaussian clause in §III.B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted and the b term keeps annihilation before creation. Moving the dagger to the other side would change the value even on the vacuum.",
+      "clause": "factorial-inequality",
+      "conclusion": "The real part computes the real expectation of this adjoint-product. The Lean direction places the real coercion of n factorial below that expectation, matching Eq. (79a).",
+      "definitions": "Expanding the displayed product gives four words whose factors are a-adjoint followed by a, a-adjoint followed by b-adjoint, b followed by a, and b followed by b-adjoint. The last coefficient is one since the sign squares to one.",
+      "dependencies": "The four words use the ordered contractions tied to Eqs. (E1)–(E4). Equation (79a) supplies the factorial threshold.",
+      "hypotheses": "The expansion uses the allowed real signs and the ordered Gaussian expectation on physical covariances. The original operator product is an adjoint times its operator.",
+      "nonvacuity": "In the two-mode vacuum the diagonal b word pairs each b with a b-adjoint in n factorial ways and the other terms vanish. This gives equality for both signs.",
+      "quantifiers": "The inequality depends on the same Gaussian state, order and sign that the three universal bindings in the statement introduce.",
+      "scope_and_credit": "The universal separable-state bound in Theorem 5 is due to Shchukin and van Loock. Their extension to all Gaussian states at higher orders is the conjectural first clause on p. 10.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "228394f6a484aba40023f366a55226b0d76775b5e275b8db5a51c6319772b3ff",
+  "repository": "lean4human/L4H-20261209-172132-761F-ShchukinVanLoockGaussianHigherEPRFactorialBound",
+  "reviewer_operation": "site-review-dWsRvuGav4fS1YFpeLjmTf08dUOXAKXPzkMPhkhjUzI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first clause of the conjecture on p. 10, Eq. (79a) on p. 9 and the higher-order scope on p. 1 together fix the entire requested assertion. Appendix E, Eqs. (E1)–(E4), gives the Gaussian data, physicality and moment conventions. The seven reviewed clauses account for the Gaussian state domain, the canonical quadratures, the covariance guard, the ordered expectation, the mode operators, the order and sign quantifiers, and the non-strict factorial lower bound. Theorem 4 supplies the centered fourth-order result, and Eq. (79b) sharpness is a separate question.",
+  "source_digest": "ce224032da04af2333f0401241cb0a7c26218dc3ab6ef0dad4b922b918fbcd01",
+  "target_id": "proposition"
+}
